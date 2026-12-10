@@ -1,6 +1,6 @@
 services:
   nfd1:
-    image: hydrokhoos/ndn-all:latest
+    image: hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
     container_name: ndn-sfc-nfd1
     environment:
       NFD_NEIGHBORS: "nfd2 nfd3"
@@ -22,7 +22,7 @@ services:
           - nfd1
 
   nfd2:
-    image: hydrokhoos/ndn-all:latest
+    image: hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
     container_name: ndn-sfc-nfd2
     environment:
       NFD_NEIGHBORS: "nfd1 nfd3"
@@ -48,7 +48,7 @@ services:
           - nfd2
 
   nfd3:
-    image: hydrokhoos/ndn-all:latest
+    image: hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
     container_name: ndn-sfc-nfd3
     environment:
       NFD_NEIGHBORS: "nfd1 nfd2"
@@ -74,7 +74,7 @@ services:
           - nfd3
 
   producer1:
-    image: hydrokhoos/ndn-all:latest
+    image: hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
     container_name: ndn-sfc-producer1
     depends_on:
       - nfd2
@@ -89,7 +89,7 @@ services:
       - nfd2_producer1
 
   producer2:
-    image: hydrokhoos/ndn-all:latest
+    image: hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
     container_name: ndn-sfc-producer2
     depends_on:
       - nfd3
@@ -104,7 +104,7 @@ services:
       - nfd3_producer2
 
   relay1:
-    image: hydrokhoos/ndn-all:latest
+    image: hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
     container_name: ndn-sfc-relay1
     depends_on:
       - nfd2
@@ -122,7 +122,7 @@ services:
       - nfd2_relay1
 
   relay2:
-    image: hydrokhoos/ndn-all:latest
+    image: hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
     container_name: ndn-sfc-relay2
     depends_on:
       - nfd3
@@ -140,7 +140,7 @@ services:
       - nfd3_relay2
 
   consumer:
-    image: hydrokhoos/ndn-all:latest
+    image: hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
     container_name: ndn-sfc-topology-consumer
     depends_on:
       - nfd1

@@ -57,7 +57,7 @@ Hello from NDN producer.
 NDN 関連のコンテナは基本的に次の image を使います。
 
 ```text
-hydrokhoos/ndn-all:latest
+hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f
 ```
 
 通常の `docker-compose.yaml` は、1 つの共有 NFD コンテナを起動します。producer、relay、consumer は次の transport でその forwarder に接続します。
@@ -294,7 +294,7 @@ grep "remaining-chain-cost local-service" comparison-results/*/*/nfd3.log
 - relay は producer object 全体を取得してから chunk を返します。
 - relay は versionless chunks を返し、RDR metadata rewriting は実装していません。
 - producer Data は digest signing を使い、producer identity は作りません。relay は NFD への prefix registration 用に最小 local identity を作ります。relay が返す Data も digest signed です。
-- Docker flow は `hydrokhoos/ndn-all:latest` が NFD、`ndnputchunks`、`ndncatchunks`、Python support for `python-ndn` を含むことを前提にしています。
+- Docker flow は `hydrokhoos/ndn-all:202604291515@sha256:6b64d05e5e2e2440453235b7045746120599b4a11b1290d7b3d24d95c0dc581f` が NFD、`ndnputchunks`、`ndncatchunks`、Python support for `python-ndn` を含むことを前提にしています。
 - 起動順序は `nfdc status` と `nfdc fib` に対する短い readiness loop で扱っており、完全な health-check framework ではありません。
 - RCC は厳密なチェイン全体最短経路探索ではなく、Face 単位の残余チェイン到達 cost による近似です。
 - content prefix は現在の実装では単一 component のみを想定しています。
